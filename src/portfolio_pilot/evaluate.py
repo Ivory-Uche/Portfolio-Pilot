@@ -9,7 +9,7 @@ from sklearn.base import clone
 from sklearn.metrics import accuracy_score, f1_score
 from sklearn.model_selection import StratifiedKFold
 
-USES_SAMPLE_WEIGHT = {"MajorityClass", "LogisticRegression"}
+USES_SAMPLE_WEIGHT = {"MajorityClass", "LogisticRegression", "RandomForestClassifier"}
 
 
 def metrics(y_true, y_pred, w, n_classes=5):

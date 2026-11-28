@@ -10,7 +10,7 @@ def _weighted_cm(y, p, w, n):
     return cm / cm.sum(axis=1, keepdims=True).clip(min=1e-12) * 100
 
 
-def confusion_matrices(preds, models, n_classes, fig_dir):
+def confusion_matrices(preds, models, n_classes, fig_dir, filename="m4_fig1_confusion_matrices.png"):
     """Row-normalised, survey-weighted confusion matrices on the validation set."""
     fig, axes = plt.subplots(1, len(models), figsize=(4.6 * len(models), 4))
     for ax, name in zip(np.atleast_1d(axes), models):
@@ -27,7 +27,7 @@ def confusion_matrices(preds, models, n_classes, fig_dir):
         ax.set_ylabel("True archetype")
         ax.set_title(name, fontsize=10)
     fig.colorbar(im, ax=axes, label="Share of true archetype (%, weighted)", shrink=0.8)
-    fig.savefig(fig_dir / "m4_fig1_confusion_matrices.png", dpi=150, bbox_inches="tight")
+    fig.savefig(fig_dir / filename, dpi=150, bbox_inches="tight")
     plt.close(fig)
 
 
