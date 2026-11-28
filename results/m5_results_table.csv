@@ -2,9 +2,9 @@ Model,"Macro F1, 5-fold CV on training (mean ± SD)","Severe over-risk, CV (mean
 Reference: majority class,0.085 ± 0.005,19.1%,0.089,0.088,0.0%,48.6%,0.00 s,No
 Rule: questionnaire score (M4),0.127 ± 0.014,4.7%,0.128,0.103,5.6%,62.8%,0.00 s,No
 Nearest centroid (M4 baseline),0.802 ± 0.026,0.2%,0.806,0.801,0.0%,96.5%,0.00 s,Yes
-Logistic regression (M4 baseline),0.833 ± 0.029,0.2%,0.841,0.850,0.0%,96.9%,0.00 s,Yes
-"k-NN, M4 baseline (k = 15)",0.811 ± 0.019,0.2%,0.835,0.844,0.0%,96.7%,0.67 s,Yes
-"Candidate 1: k-NN, tuned (k = 5, metric = manhattan, weights = uniform)",0.823 ± 0.021,0.7%,0.872,0.838,0.3%,96.4%,0.63 s,Yes
-"Candidate 2: k-NN on principal components, tuned (n_components = 5, k = 45)",0.818 ± 0.030,0.1%,0.829,0.818,0.0%,96.8%,0.61 s,Yes
-"Candidate 3: k-NN with cluster features, tuned (n_segments = 3, k = 25)",0.816 ± 0.026,0.1%,0.832,0.829,0.0%,96.8%,1.00 s,Yes
-"Extra candidate: random forest, tuned (max_depth = 8, min_samples_leaf = 1, max_features = None)",0.832 ± 0.013,0.1%,0.884,0.846,0.0%,96.7%,0.11 s,Yes
+Logistic regression (M4 baseline),0.835 ± 0.017,0.3%,0.839,0.849,0.0%,97.2%,0.00 s,Yes
+"k-NN, M4 baseline (k = 15)",0.811 ± 0.019,0.2%,0.835,0.844,0.0%,96.7%,0.43 s,Yes
+"Candidate 1: k-NN, tuned (k = 5, metric = manhattan, weights = uniform)",0.823 ± 0.021,0.7%,0.872,0.838,0.3%,96.4%,0.40 s,Yes
+"Candidate 2: k-NN on principal components, tuned (n_components = 5, k = 45)",0.818 ± 0.030,0.1%,0.829,0.818,0.0%,96.8%,0.42 s,Yes
+"Candidate 3: k-NN with cluster features, tuned (n_segments = 3, k = 25)",0.816 ± 0.026,0.1%,0.832,0.829,0.0%,96.8%,0.41 s,Yes
+"Extra candidate: random forest, tuned (max_depth = 6, min_samples_leaf = 1, max_features = None)",0.834 ± 0.014,0.1%,0.852,0.842,0.3%,96.5%,0.07 s,Yes
