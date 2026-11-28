@@ -85,5 +85,5 @@ notebooks/         numbered notebooks
 reports/figures/   the figures used in the report
 results/           M4 result tables and figures (small files, committed)
 tests/             tests for our own functions
-app/               the microproduct (a later milestone)
+app/               the PortfolioPilot web app (Next.js, see app/README.md)
 ```

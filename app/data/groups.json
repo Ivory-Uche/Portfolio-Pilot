@@ -1,0 +1,76 @@
+{
+  "sleeves": {
+    "stock": [
+      "SPY",
+      "VEA",
+      "VWO"
+    ],
+    "bond": [
+      "AGG",
+      "TLT",
+      "TIP"
+    ],
+    "real": [
+      "VNQ",
+      "GLD",
+      "DBC"
+    ]
+  },
+  "groups": [
+    {
+      "id": 0,
+      "share": 9,
+      "name": "Young and Stretched",
+      "description": "Around 39, with more debt than they have built up in assets.",
+      "stock": 50,
+      "bond": 40,
+      "real": 10,
+      "etfs": ["SPY", "VEA", "VWO", "AGG", "TLT", "TIP", "VNQ", "GLD", "DBC"],
+      "why": "Long horizon, but debt and almost no savings limit how much risk they can carry."
+    },
+    {
+      "id": 1,
+      "share": 29,
+      "name": "Cautious Near-Retirees",
+      "description": "Around 60, modest income, very little cash, and no appetite for risk.",
+      "stock": 30,
+      "bond": 60,
+      "real": 10,
+      "etfs": ["SPY", "VEA", "VWO", "AGG", "TLT", "TIP", "VNQ", "GLD", "DBC"],
+      "why": "Protects what they have and guards against inflation."
+    },
+    {
+      "id": 2,
+      "share": 9,
+      "name": "Established Retirees",
+      "description": "Around 70, wealthy, lots of cash, and no debt.",
+      "stock": 40,
+      "bond": 50,
+      "real": 10,
+      "etfs": ["SPY", "VEA", "VWO", "AGG", "TLT", "TIP", "VNQ", "GLD", "DBC"],
+      "why": "Preserves wealth and takes income from bonds."
+    },
+    {
+      "id": 3,
+      "share": 25,
+      "name": "Growing While Paying Debt",
+      "description": "Around 50, high income, mostly stocks, and heavy debt.",
+      "stock": 55,
+      "bond": 35,
+      "real": 10,
+      "etfs": ["SPY", "VEA", "VWO", "AGG", "TLT", "TIP", "VNQ", "GLD", "DBC"],
+      "why": "Already growth-heavy, but heavy debt lowers how much risk they can carry."
+    },
+    {
+      "id": 4,
+      "share": 28,
+      "name": "Ready but Uninvested",
+      "description": "Around 45, solid income, willing to take risk, but almost none of it in stocks.",
+      "stock": 65,
+      "bond": 25,
+      "real": 10,
+      "etfs": ["SPY", "VEA", "VWO", "AGG", "TLT", "TIP", "VNQ", "GLD", "DBC"],
+      "why": "Highest comfort with risk and less debt, so a stock-heavy start fits."
+    }
+  ]
+}
