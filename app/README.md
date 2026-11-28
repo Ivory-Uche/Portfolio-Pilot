@@ -11,25 +11,30 @@ npm run build    # type-check and production build
 ```
 
 ## Update the chart from the repository
+From the repository root (the parent of `app/`):
 ```
-npm run update-data                         # uses the course repo root (the parent of this folder)
-npm run update-data -- <path to repo>       # or point at another clone
+python -m portfolio_pilot.run_portfolio
 ```
-This reads the repo's `config.yaml` (ETF file and `val_end`) and the ETF prices, then rewrites
-`data/group_history.json`. Re-run it whenever the prices, the group mixes in `data/groups.json`, or
-`val_end` change, then rebuild the app. Only data up to `val_end` is used (never the test period).
+This reads `config.yaml` and the ETF prices up to `val_end` (the 2024–2025 test period is never loaded), writes the Stage 2 portfolio results to `results/`, and regenerates `app/data/group_history.json` from the HRP backtest. Re-run `python -m portfolio_pilot.run_portfolio` whenever the prices, the mixes in `config.yaml` / `data/groups.json`, or `val_end` change, then rebuild the app.
+
+That run also writes the HRP fund weights and the 2022–2023 validation results to `results/`. Copy them into the app with (from `app/`):
+```
+npm run update-results
+```
+This writes `data/hrp_results.json`, which the funds card (HRP weights) and the history card (2022–2023 table) read. The app only shows what is in that file, so Vercel needs no Python.
 
 To check the data is still in sync (mixes add to 100, funds exist in the prices file, history starts and ends
 on the right dates and stops at `val_end`):
 ```
 npm run check-data
 ```
-It fails if the history is stale. The prices file is gitignored, so without it only the checks between
-`groups.json` and `group_history.json` run.
+It fails if the history is stale (re-run `python -m portfolio_pilot.run_portfolio` from the repo root to refresh it). The prices file is gitignored, so without it only the checks between `groups.json` and `group_history.json` run.
 
 ## Where things live
-- `data/groups.json`: the five groups and their mixes (single source of truth for the app and the chart script).
-- `components/history-chart.tsx`: the history chart on the result screen.
+- `data/groups.json`: the five groups and their mixes (kept in sync with `config.yaml`).
+- `data/hrp_results.json`: HRP fund weights and 2022–2023 validation results (copied from `results/` by `npm run update-results`).
+- `lib/hrp.ts`: reads `hrp_results.json` for the components.
+- `components/history-chart.tsx`: the history chart and the 2022–2023 table on the result screen.
 - `lib/groups.ts`: the five groups, their mixes and the example households (from `PRD.md` / `DESIGN.md`).
 - `lib/match.ts`: the matcher. Today it picks the nearest example household (a stand-in).
   Replace `matchHousehold` with a call to the trained model from `portfolio_pilot` when it is ready.

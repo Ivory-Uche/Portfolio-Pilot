@@ -5,6 +5,7 @@ import { Allocation } from "@/components/allocation";
 import { useIsLeaf } from "@/components/book";
 import { GroupCard } from "@/components/group-card";
 import { HistoryChart, Spark } from "@/components/history-chart";
+import { fundWeights, TRAIN_YEARS } from "@/lib/hrp";
 import { DEFINITIONS, FUNDS, RISK_TEXT, reasonsFor, type Answers } from "@/lib/copy";
 import { DISCLAIMER, GROUPS, type Group } from "@/lib/groups";
 import type { Match } from "@/lib/match";
@@ -269,14 +270,24 @@ export function ResultDeck({
             <h1 className="card-title" tabIndex={-1} ref={heading}>
               What it is made of
             </h1>
+            <p className="hint">Share of the invested money in each fund, biggest first.</p>
             <ul className="funds">
-              {group.etfs.map((ticker) => (
+              {fundWeights(group.id).map(({ ticker, percent }) => (
                 <li key={ticker}>
-                  <strong>{ticker}</strong>
+                  <span className="fund-head">
+                    <strong>{ticker}</strong>
+                    <span className="fund-pct">{percent.toFixed(1)}%</span>
+                  </span>
+                  <span className="fund-bar" aria-hidden="true">
+                    <i style={{ width: `${Math.min(100, percent * 3)}%` }} />
+                  </span>
                   <span>{FUNDS[ticker]}</span>
                 </li>
               ))}
             </ul>
+            <p className="history-note">
+              The split inside stocks, bonds and real assets was worked out from {TRAIN_YEARS} prices to spread out the risk. A sample, not advice.
+            </p>
           </>
         ) : null}
 

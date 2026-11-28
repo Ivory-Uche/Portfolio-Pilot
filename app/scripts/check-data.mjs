@@ -2,10 +2,11 @@
 // Usage: npm run check-data [-- <path to Portfolio-Pilot repo>]
 // Always checks groups.json and group_history.json against each other.
 // If the repo's ETF prices file is present, also checks the history is up to date with it and with config.yaml.
-// Exits with an error if anything is out of sync (run `npm run update-data` to rebuild the history).
+// Exits with an error if anything is out of sync (run `python -m portfolio_pilot.run_portfolio` from the repo root to rebuild the history).
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readResults, resultsAvailable } from "./results-data.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const appRoot = resolve(here, "..");
@@ -42,6 +43,28 @@ for (const g of groups) {
   if (!same) fail(`group_history.json was built from a different mix or fund list for group ${g.id} (${g.name})`);
 }
 
+// 2c. hrp_results.json (HRP weights and 2022-2023 results shown in the app) matches the groups.
+const hrp = readJson(resolve(appRoot, "data/hrp_results.json"));
+for (const g of groups) {
+  const w = hrp.weights?.[g.id];
+  if (!w) { fail(`hrp_results.json has no weights for group ${g.id} (${g.name})`); continue; }
+  const sum = (list) => list.reduce((s, e) => s + (w[e] ?? 0), 0) * 100;
+  const total = Object.values(w).reduce((s, v) => s + v, 0) * 100;
+  if (Math.abs(total - 100) > 0.5) fail(`Group ${g.id} (${g.name}): HRP weights add up to ${total.toFixed(1)}%, not 100`);
+  for (const [sleeve, expected] of [["stock", g.stock], ["bond", g.bond], ["real", g.real]]) {
+    if (Math.abs(sum(sleeves[sleeve]) - expected) > 0.5) fail(`Group ${g.id} (${g.name}): HRP ${sleeve} weights are ${sum(sleeves[sleeve]).toFixed(1)}%, groups.json says ${expected}%`);
+  }
+  if (!hrp.validation?.[g.id]?.hrp || !hrp.validation?.[g.id]?.equal_weight) fail(`hrp_results.json has no validation results for group ${g.id} (${g.name})`);
+}
+if (hrp.val_range?.[1] > (history.end ?? "")) fail(`hrp_results.json validation ends ${hrp.val_range[1]} but the history ends ${history.end}`);
+
+// 2d. ...and is up to date with the repo's results/ folder (when it is present).
+if (resultsAvailable(repo)) {
+  if (JSON.stringify(readResults(repo)) !== JSON.stringify(hrp)) fail("hrp_results.json is out of date with results/ (run `npm run update-results`)");
+} else {
+  notes.push("results/ not found: skipped the HRP results check.");
+}
+
 // 3. Against the repo (only when the prices file is available; it is gitignored, so Vercel does not have it).
 const configPath = resolve(repo, "config.yaml");
 if (!existsSync(configPath)) {
@@ -74,7 +97,7 @@ for (const note of notes) console.log(`note: ${note}`);
 if (problems.length) {
   console.error(`Data is out of sync (${problems.length}):`);
   for (const p of problems) console.error(` - ${p}`);
-  console.error("Fix groups.json, or run `npm run update-data` to rebuild the history.");
+  console.error("Fix groups.json, or run `python -m portfolio_pilot.run_portfolio` from the repo root to rebuild the history.");
   process.exit(1);
 }
 console.log(`OK: ${groups.length} groups, history ${history.start} to ${history.end}.`);

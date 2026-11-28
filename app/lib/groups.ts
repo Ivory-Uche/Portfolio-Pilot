@@ -28,7 +28,7 @@ export type Household = {
 
 import groupData from "@/data/groups.json";
 
-// Single source of truth: data/groups.json (also read by scripts/build-history.mjs).
+// Single source of truth: data/groups.json (kept in sync with config.yaml).
 export const GROUPS = groupData.groups as Group[];
 
 export const HOUSEHOLDS: Household[] = [

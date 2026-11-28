@@ -318,6 +318,74 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
+.fund-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.fund-pct {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--forest-deep);
+}
+
+.fund-bar {
+  display: block;
+  height: 6px;
+  margin: 0.25rem 0 0.35rem;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.fund-bar i {
+  display: block;
+  height: 100%;
+  background: var(--forest);
+}
+
+.recent {
+  margin-top: 1.25rem;
+}
+
+.recent h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+}
+
+.recent table {
+  width: 100%;
+  margin: 0.6rem 0;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.recent th,
+.recent td {
+  padding: 0.55rem 0.4rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.recent th[scope="col"]:first-child,
+.recent th[scope="row"] {
+  text-align: left;
+  font-weight: 400;
+}
+
+.recent thead th {
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.recent tr.mine th,
+.recent tr.mine td {
+  font-weight: 700;
+  color: var(--forest-deep);
+}
+
 .key {
   list-style: none;
   display: flex;

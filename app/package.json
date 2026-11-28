@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "update-data": "node scripts/build-history.mjs",
+    "update-results": "node scripts/build-results.mjs",
     "check-data": "node scripts/check-data.mjs"
   },
   "dependencies": {
