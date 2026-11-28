@@ -1,9 +1,9 @@
 {
-  "python": "3.13.9",
-  "platform": "Windows-11-10.0.26200-SP0",
-  "numpy": "2.4.2",
-  "pandas": "2.2.3",
-  "scikit-learn": "1.6.1",
+  "python": "3.13.14",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "numpy": "2.4.4",
+  "pandas": "3.0.1",
+  "scikit-learn": "1.9.1",
   "seed": 7275,
   "n_settings": {
     "knn_tuned": 40,
@@ -27,17 +27,17 @@
     },
     "random_forest": {
       "n_estimators": 200,
-      "max_depth": 8,
+      "max_depth": 6,
       "min_samples_leaf": 1,
       "max_features": null
     }
   },
   "carried_forward": "random_forest",
-  "decision_rule_tau": 0.5,
+  "decision_rule_tau": 0.25,
   "success_criterion": {
     "min_macro_f1": 0.7,
     "max_severe_over_risk": 0.05
   },
-  "runtime_minutes": 6.4,
+  "runtime_minutes": 3.9,
   "test_loaded": false
 }
