@@ -153,45 +153,7 @@ src/portfolio_pilot/
     download_etf.py  downloads the ETF prices
 notebooks/         numbered notebooks
 reports/figures/   the figures used in the report
-results/           M4 result tables and figures (small files, committed)
-tests/             tests for our own functions
 app/               the PortfolioPilot web app (Next.js, see app/README.md)
 results/           M4 and M5 result tables and figures (small files, committed)
 tests/             tests for our own functions, and the M4 and M5 leakage tests
-app/               the microproduct (a later milestone)
 ```
-
-
-## Milestone 5: tuning and model development
-
-**Reproduce the tuning log, the comparison and the validation predictions with one command** (from the project root):
-
-```bash
-python -m portfolio_pilot.tune      # about 5 minutes; the random forest takes most of it
-python -m portfolio_pilot.checks    # ablation and label-refit checks for the carried-forward model (about 1 minute)
-pytest tests/test_no_leakage.py     # the required leakage tests
-```
-
-Every candidate is tuned by stratified 5-fold cross-validation on the **training households only**, choosing the
-setting with the best mean survey-weighted macro F1. The tuned finalists are then compared **once** on the
-validation households. The test set is never loaded (`evaluation.use_test: false`).
-
-| Candidate | File | Search space (`config.yaml` → `tuning.candidates`) |
-|---|---|---|
-| 1. k-NN, tuned | `models/knn.py` | k × distance × weighting: 40 settings |
-| 2. k-NN on principal components | `models/candidates.py` | number of components × k: 42 settings |
-| 3. k-NN with k-means cluster features | `models/candidates.py` | number of segments × k: 40 settings |
-| Extra (beyond the course): random forest | `models/candidates.py` | depth × leaf size × features per split: 40 settings |
-
-Scaling, PCA and the k-means behind the cluster features are pipeline steps, refitted inside every fold.
-
-Output in `results/`:
-
-| File | Contents |
-|---|---|
-| `m5_tuning_log.csv` | every setting tried, its seed, and the mean and SD of its cross-validated scores |
-| `m5_comparison.csv` / `m5_results_table.csv` | reference, M4 baselines as they were, and the tuned finalists |
-| `m5_val_predictions.csv` | every model's validation predictions (used by `notebooks/05_error_analysis.ipynb`) |
-| `m5_decision_rule.csv` | the conservative decision rule's thresholds and their error cost on validation |
-| `m5_ablation.csv`, `m5_label_refit_cv.csv` | the overfitting and leakage checks of `checks.py` |
-| `figures/m5_fig1_validation_curves.png`, `m5_fig2_confusion_matrix.png`, `m5_fig3_accuracy_by_group.png` | report figures |
