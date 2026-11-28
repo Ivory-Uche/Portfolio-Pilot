@@ -153,6 +153,9 @@ src/portfolio_pilot/
     download_etf.py  downloads the ETF prices
 notebooks/         numbered notebooks
 reports/figures/   the figures used in the report
+results/           M4 result tables and figures (small files, committed)
+tests/             tests for our own functions
+app/               the PortfolioPilot web app (Next.js, see app/README.md)
 results/           M4 and M5 result tables and figures (small files, committed)
 tests/             tests for our own functions, and the M4 and M5 leakage tests
 app/               the microproduct (a later milestone)
