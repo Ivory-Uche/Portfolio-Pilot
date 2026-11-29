@@ -8,7 +8,7 @@ import { HistoryChart, Spark } from "@/components/history-chart";
 import { fundWeights, TRAIN_YEARS } from "@/lib/hrp";
 import { DEFINITIONS, FUNDS, RISK_TEXT, reasonsFor, type Answers } from "@/lib/copy";
 import { DISCLAIMER, GROUPS, type Group } from "@/lib/groups";
-import type { Match } from "@/lib/match";
+import type { Prediction } from "@/lib/model";
 
 export type TopicId = "group" | "mix" | "why" | "funds" | "history" | "compare";
 
@@ -125,7 +125,7 @@ function Compare({ group, headingRef }: { group: Group; headingRef: React.Ref<HT
 export function ResultDeck({
   group,
   answers,
-  match,
+  prediction,
   dev,
   open,
   seen,
@@ -134,7 +134,7 @@ export function ResultDeck({
 }: {
   group: Group;
   answers: Answers;
-  match: Match;
+  prediction: Prediction;
   dev: boolean;
   open: TopicId | null;
   seen: TopicId[];
@@ -232,9 +232,9 @@ export function ResultDeck({
                 ))}
               </dl>
             </details>
-            {match.far ? (
+            {prediction.rough ? (
               <p className="warning" role="note">
-                Your answers are unlike all our examples, so treat this group as a rough guess.
+                Your answers sit between groups, so treat this one as a rough guess.
               </p>
             ) : null}
           </>
@@ -253,13 +253,13 @@ export function ResultDeck({
             </ul>
             <p className="why">{group.why}</p>
             <p className="summary">
-              Your answers: age {answers.age}, income {money(answers.income)}, savings {money(answers.liquid)}, debt {money(answers.debt)},{" "}
+              Your answers: age {answers.age}, income {money(answers.income)}, savings {money(answers.liquid)}, net worth {money(answers.networth)},{" "}
               {RISK_TEXT[answers.risk].label.toLowerCase()} comfort with ups and downs.
             </p>
             {dev ? (
               <p className="stand-in">
-                Dev note: {match.distance === 0 ? "matches" : "closest to"} example household {match.household.id}. Stand-in until the trained model is
-                connected.
+                Dev note: M5 random forest. Chance of each group: {prediction.proba.map((p, i) => `${i}: ${Math.round(p * 100)}%`).join(", ")}.
+                {prediction.adjusted ? ` The decision rule moved the answer from group ${prediction.raw} to group ${prediction.group}.` : ""}
               </p>
             ) : null}
           </>

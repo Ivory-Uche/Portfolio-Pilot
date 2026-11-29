@@ -36,10 +36,21 @@ It fails if the history is stale (re-run `python -m portfolio_pilot.run_portfoli
 - `lib/hrp.ts`: reads `hrp_results.json` for the components.
 - `components/history-chart.tsx`: the history chart and the 2022–2023 table on the result screen.
 - `lib/groups.ts`: the five groups, their mixes and the example households (from `PRD.md` / `DESIGN.md`).
-- `lib/match.ts`: the matcher. Today it picks the nearest example household (a stand-in).
-  Replace `matchHousehold` with a call to the trained model from `portfolio_pilot` when it is ready.
+- `data/model_m5.json`: the trained M5 random forest (200 trees) with its decision threshold, written by `python -m portfolio_pilot.export_model` from the repo root.
+- `lib/forest.ts`: runs the forest in the browser (no Python needed): the model inputs, the trees and the decision rule.
+- `lib/model.ts`: turns the quiz answers into a group with `predictGroup`.
 - `app/profile-flow.tsx`: the form, result and compare screens.
 
+## The trained model
+The group comes from the M5 random forest. The quiz answers become the model's seven inputs (age, risk comfort, income, net worth, savings, savings relative to income, and a flag for zero income), the 200 trees vote, and the decision rule steps down to the safer neighbouring group when the vote is close. The quiz has no debt question: net worth already has debt subtracted.
+
+After re-exporting the model, check the app still gives the same answers as Python:
+```
+npm run check-model
+```
+This confirms the quiz answers become the same inputs as the Python function, and that every validation household gets the saved M5 prediction (`results/m5_val_predictions.csv`). It needs Node 22.6 or newer. Without the repo's `data/processed/` and `results/` folders only the input check runs. `scripts/model-cases.json` holds the input cases made with the Python function `featurize_intake`.
+
 ## Known limits
-- The group comes from the stand-in matcher, not the trained model.
-- Answers far from every example show a "rough guess" warning.
+- Results are shown as a "rough guess" when the model gives its chosen group less than a 50% chance.
+- The example households on the first question do not always land in their own group. The decision rule moves example E from group 4 to group 3.
+- Education only, not advice.

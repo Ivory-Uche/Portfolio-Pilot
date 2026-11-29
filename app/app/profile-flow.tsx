@@ -8,7 +8,7 @@ import { Splash } from "@/components/splash";
 import { Welcome } from "@/components/welcome";
 import { QUESTIONS, RISK_TEXT } from "@/lib/copy";
 import { HOUSEHOLDS, groupById, type Risk } from "@/lib/groups";
-import { matchHousehold } from "@/lib/match";
+import { predictGroup } from "@/lib/model";
 
 type Screen = "splash" | "welcome" | "quiz" | "result";
 
@@ -16,11 +16,11 @@ type Draft = {
   age: string;
   income: string;
   liquid: string;
-  debt: string;
+  networth: string;
   risk: Risk | "";
 };
 
-const EMPTY: Draft = { age: "", income: "", liquid: "", debt: "", risk: "" };
+const EMPTY: Draft = { age: "", income: "", liquid: "", networth: "", risk: "" };
 const RISKS: Risk[] = ["low", "average", "high"];
 
 // Returns an error message for one question, or "" when the answer is fine.
@@ -28,9 +28,9 @@ function checkAnswer(key: (typeof QUESTIONS)[number]["key"], draft: Draft): stri
   if (key === "risk") return draft.risk ? "" : "Pick one of the three answers.";
   const raw = draft[key].trim();
   const value = Number(raw);
-  if (!raw || !Number.isFinite(value)) return "Enter a number to continue.";
+  if (!raw || !Number.isFinite(value)) return key === "networth" ? "Enter a number. Use a minus sign if it is below zero." : "Enter a number to continue.";
   if (key === "age" && (value < 18 || value > 100)) return "Enter an age from 18 to 100.";
-  if (key !== "age" && value < 0) return "Enter 0 or more.";
+  if (key !== "age" && key !== "networth" && value < 0) return "Enter 0 or more.";
   return "";
 }
 
@@ -68,7 +68,7 @@ export function ProfileFlow() {
       age: String(household.age),
       income: String(household.income),
       liquid: String(household.liquid),
-      debt: String(household.debt),
+      networth: String(household.networth),
       risk: household.risk,
     });
   }
@@ -123,10 +123,16 @@ export function ProfileFlow() {
 
   const complete = QUESTIONS.every((q) => !checkAnswer(q.key, draft));
   const answers = complete
-    ? { age: Number(draft.age), income: Number(draft.income), liquid: Number(draft.liquid), debt: Number(draft.debt), risk: draft.risk as Risk }
+    ? {
+        age: Number(draft.age),
+        income: Number(draft.income),
+        liquid: Number(draft.liquid),
+        networth: Number(draft.networth),
+        risk: draft.risk as Risk,
+      }
     : null;
-  const match = answers ? matchHousehold(answers) : null;
-  const group = match ? groupById(match.household.group) : null;
+  const prediction = answers ? predictGroup(answers) : null;
+  const group = prediction ? groupById(prediction.group) : null;
 
   if (screen === "splash") return <Splash onDone={finishIntro} />;
 
@@ -217,7 +223,7 @@ export function ProfileFlow() {
                 {question.money ? <span className="unit">$</span> : null}
                 <input
                   key={question.key}
-                  inputMode="numeric"
+                  inputMode={question.key === "networth" ? "text" : "numeric"}
                   autoComplete="off"
                   aria-describedby="hint"
                   aria-invalid={error ? true : undefined}
@@ -263,8 +269,8 @@ export function ProfileFlow() {
         </form>
       ) : null}
 
-      {screen === "result" && group && match && answers ? (
-        <ResultDeck group={group} answers={answers} match={match} dev={dev} open={open} seen={seen} onOpen={openTopic} onChange={startOver} />
+      {screen === "result" && group && prediction && answers ? (
+        <ResultDeck group={group} answers={answers} prediction={prediction} dev={dev} open={open} seen={seen} onOpen={openTopic} onChange={startOver} />
       ) : null}
     </main>
     </Book>
