@@ -1,6 +1,6 @@
 // Copies the HRP weights and the 2022-2023 validation results from results/ into app/data/hrp_results.json.
 // Usage: npm run update-results [-- <path to Portfolio-Pilot repo>]
-// Run `python -m portfolio_pilot.run_portfolio` first (from the repo root) so results/ is current.
+// The files in results/ come from the Stage 2 backtest, which is run outside this repository for now.
 import { writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,7 +10,7 @@ const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const repo = resolve(process.argv[2] ?? process.env.PORTFOLIO_PILOT_REPO ?? resolve(appRoot, ".."));
 
 if (!resultsAvailable(repo)) {
-  console.error(`The portfolio results are missing in ${repo}/results. Run \`python -m portfolio_pilot.run_portfolio\` from the repo root first.`);
+  console.error(`The portfolio results are missing in ${repo}/results. Add the three portfolio_* files there first.`);
   process.exit(1);
 }
 const out = readResults(repo);

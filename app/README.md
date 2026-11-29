@@ -11,13 +11,12 @@ npm run build    # type-check and production build
 ```
 
 ## Update the chart from the repository
-From the repository root (the parent of `app/`):
-```
-python -m portfolio_pilot.run_portfolio
-```
-This reads `config.yaml` and the ETF prices up to `val_end` (the 2024–2025 test period is never loaded), writes the Stage 2 portfolio results to `results/`, and regenerates `app/data/group_history.json` from the HRP backtest. Re-run `python -m portfolio_pilot.run_portfolio` whenever the prices, the mixes in `config.yaml` / `data/groups.json`, or `val_end` change, then rebuild the app.
+The Stage 2 portfolio results (the HRP backtest) are produced outside this repository for now: the Python code that makes them is not committed yet. This repository holds only the small files the app reads:
 
-That run also writes the HRP fund weights and the 2022–2023 validation results to `results/`. Copy them into the app with (from `app/`):
+- `data/group_history.json`: the growth-of-$100 history for each group, up to `val_end` (the 2024–2025 test period is never used).
+- `results/portfolio_weights_train.csv`, `results/portfolio_val_metrics.csv`, `results/portfolio_run_info.json`: the HRP fund weights and the 2022–2023 validation results, copied as they were produced.
+
+To copy the results into the app (from `app/`):
 ```
 npm run update-results
 ```
@@ -28,7 +27,7 @@ on the right dates and stops at `val_end`):
 ```
 npm run check-data
 ```
-It fails if the history is stale (re-run `python -m portfolio_pilot.run_portfolio` from the repo root to refresh it). The prices file is gitignored, so without it only the checks between `groups.json` and `group_history.json` run.
+It fails if `hrp_results.json` no longer matches the files in `results/`. The prices file is gitignored, so without it only the checks between `groups.json` and `group_history.json` run.
 
 ## Where things live
 - `data/groups.json`: the five groups and their mixes (kept in sync with `config.yaml`).

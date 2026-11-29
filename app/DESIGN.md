@@ -1,7 +1,7 @@
 # PortfolioPilot: Design Note
 
 How a household's group becomes a sample ETF mix, and the example households used to test it.
-`config.yaml` (`portfolio:`) and `data/groups.json` are the data versions of this note and are checked against each other by automated tests. If they disagree, fix them together.
+`config.yaml` (`portfolio:`) and `data/groups.json` are the data versions of this note. If they disagree, fix them together.
 
 ## Constraints
 - Exactly five groups, with the names and mixes below.

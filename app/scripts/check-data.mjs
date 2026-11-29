@@ -2,7 +2,7 @@
 // Usage: npm run check-data [-- <path to Portfolio-Pilot repo>]
 // Always checks groups.json and group_history.json against each other.
 // If the repo's ETF prices file is present, also checks the history is up to date with it and with config.yaml.
-// Exits with an error if anything is out of sync (run `python -m portfolio_pilot.run_portfolio` from the repo root to rebuild the history).
+// Exits with an error if anything is out of sync.
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -97,7 +97,7 @@ for (const note of notes) console.log(`note: ${note}`);
 if (problems.length) {
   console.error(`Data is out of sync (${problems.length}):`);
   for (const p of problems) console.error(` - ${p}`);
-  console.error("Fix groups.json, or run `python -m portfolio_pilot.run_portfolio` from the repo root to rebuild the history.");
+  console.error("Fix groups.json, or refresh the history and the results files (they come from the Stage 2 backtest, which is run outside this repository for now).");
   process.exit(1);
 }
 console.log(`OK: ${groups.length} groups, history ${history.start} to ${history.end}.`);
