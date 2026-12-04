@@ -1,0 +1,41 @@
+{
+  "python": "3.13.14",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "numpy": "2.4.4",
+  "pandas": "3.0.1",
+  "scipy": "1.17.1",
+  "scikit-learn": "1.9.1",
+  "linkage": "single",
+  "backtest": {
+    "rebalance": "quarterly",
+    "window": "expanding",
+    "min_history_days": 252,
+    "cost_bps": 0.0,
+    "risk_free_rate": 0.0,
+    "trading_days_per_year": 252
+  },
+  "train_days": 1510,
+  "train_range": [
+    "2016-01-05",
+    "2021-12-31"
+  ],
+  "val_days": 501,
+  "val_range": [
+    "2022-01-03",
+    "2023-12-29"
+  ],
+  "partitions_kept": [
+    "train",
+    "val"
+  ],
+  "use_test_setting": false,
+  "success_evaluation": {
+    "constraints_compliant": true,
+    "a1_vol_below_a4_vol": true,
+    "a1_ann_vol": 0.088432,
+    "a4_ann_vol": 0.127232,
+    "archetypes_lower_vol_vs_equal_weight": 5,
+    "required_archetypes_lower_vol": 4,
+    "meets_success_criterion": true
+  }
+}

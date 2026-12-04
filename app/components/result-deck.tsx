@@ -5,9 +5,10 @@ import { Allocation } from "@/components/allocation";
 import { useIsLeaf } from "@/components/book";
 import { GroupCard } from "@/components/group-card";
 import { HistoryChart, Spark } from "@/components/history-chart";
+import { fundWeights, TRAIN_YEARS } from "@/lib/hrp";
 import { DEFINITIONS, FUNDS, RISK_TEXT, reasonsFor, type Answers } from "@/lib/copy";
 import { DISCLAIMER, GROUPS, type Group } from "@/lib/groups";
-import type { Match } from "@/lib/match";
+import type { Prediction } from "@/lib/model";
 
 export type TopicId = "group" | "mix" | "why" | "funds" | "history" | "compare";
 
@@ -124,7 +125,7 @@ function Compare({ group, headingRef }: { group: Group; headingRef: React.Ref<HT
 export function ResultDeck({
   group,
   answers,
-  match,
+  prediction,
   dev,
   open,
   seen,
@@ -133,7 +134,7 @@ export function ResultDeck({
 }: {
   group: Group;
   answers: Answers;
-  match: Match;
+  prediction: Prediction;
   dev: boolean;
   open: TopicId | null;
   seen: TopicId[];
@@ -231,9 +232,9 @@ export function ResultDeck({
                 ))}
               </dl>
             </details>
-            {match.far ? (
+            {prediction.rough ? (
               <p className="warning" role="note">
-                Your answers are unlike all our examples, so treat this group as a rough guess.
+                Your answers sit between groups, so treat this one as a rough guess.
               </p>
             ) : null}
           </>
@@ -252,13 +253,13 @@ export function ResultDeck({
             </ul>
             <p className="why">{group.why}</p>
             <p className="summary">
-              Your answers: age {answers.age}, income {money(answers.income)}, savings {money(answers.liquid)}, debt {money(answers.debt)},{" "}
+              Your answers: age {answers.age}, income {money(answers.income)}, savings {money(answers.liquid)}, net worth {money(answers.networth)},{" "}
               {RISK_TEXT[answers.risk].label.toLowerCase()} comfort with ups and downs.
             </p>
             {dev ? (
               <p className="stand-in">
-                Dev note: {match.distance === 0 ? "matches" : "closest to"} example household {match.household.id}. Stand-in until the trained model is
-                connected.
+                Dev note: M5 random forest. Chance of each group: {prediction.proba.map((p, i) => `${i}: ${Math.round(p * 100)}%`).join(", ")}.
+                {prediction.adjusted ? ` The decision rule moved the answer from group ${prediction.raw} to group ${prediction.group}.` : ""}
               </p>
             ) : null}
           </>
@@ -269,14 +270,24 @@ export function ResultDeck({
             <h1 className="card-title" tabIndex={-1} ref={heading}>
               What it is made of
             </h1>
+            <p className="hint">Share of the invested money in each fund, biggest first.</p>
             <ul className="funds">
-              {group.etfs.map((ticker) => (
+              {fundWeights(group.id).map(({ ticker, percent }) => (
                 <li key={ticker}>
-                  <strong>{ticker}</strong>
+                  <span className="fund-head">
+                    <strong>{ticker}</strong>
+                    <span className="fund-pct">{percent.toFixed(1)}%</span>
+                  </span>
+                  <span className="fund-bar" aria-hidden="true">
+                    <i style={{ width: `${Math.min(100, percent * 3)}%` }} />
+                  </span>
                   <span>{FUNDS[ticker]}</span>
                 </li>
               ))}
             </ul>
+            <p className="history-note">
+              The split inside stocks, bonds and real assets was worked out from {TRAIN_YEARS} prices to spread out the risk. A sample, not advice.
+            </p>
           </>
         ) : null}
 

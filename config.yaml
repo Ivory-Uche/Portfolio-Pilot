@@ -124,3 +124,63 @@ decision_rule:
   cost_per_level_too_conservative: 1 # one level too safe costs 1 (forgone growth only)
   tau_grid: [0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50]
 
+
+# ---------------------------------------------------------------- Stage 2: ETF portfolio construction (HRP)
+# Fixed BEFORE running any backtest. Training returns (2016-2021) provide the initial estimation history;
+# validation returns (2022-2023) compare HRP against the baselines; 2024-2025 is never loaded.
+portfolio:
+  use_test: false                    # keep 2024-2025 locked until the single final M6 evaluation
+  linkage: single                    # López de Prado (2016): links clusters by their closest correlated pair
+  sleeves:
+    stock: [SPY, VEA, VWO]
+    bond: [AGG, TLT, TIP]
+    real: [VNQ, GLD, DBC]
+  # Target sleeve shares per archetype (sum to 1.0; kept in sync with app/data/groups.json)
+  archetypes:
+    0:
+      name: "Young and Stretched"
+      stock: 0.50
+      bond: 0.40
+      real: 0.10
+    1:
+      name: "Cautious Near-Retirees"
+      stock: 0.30
+      bond: 0.60
+      real: 0.10
+    2:
+      name: "Established Retirees"
+      stock: 0.40
+      bond: 0.50
+      real: 0.10
+    3:
+      name: "Growing While Paying Debt"
+      stock: 0.55
+      bond: 0.35
+      real: 0.10
+    4:
+      name: "Ready but Uninvested"
+      stock: 0.65
+      bond: 0.25
+      real: 0.10
+  baselines:
+    equal_weight:
+      label: "Equal weight within sleeves"
+    inverse_vol:
+      label: "Inverse volatility within sleeves"
+    sixty_forty:
+      label: "Reference: 60/40 (SPY/AGG)"
+      weights: {SPY: 0.60, AGG: 0.40}
+  backtest:
+    rebalance: quarterly             # rebalance on the first trading day of each calendar quarter
+    window: expanding                # all available daily returns from etf.start strictly before rebalance date
+    min_history_days: 252            # minimum trailing trading days required before estimating covariances
+    cost_bps: 0.0                    # transaction cost in bps per unit of turnover (0.0: commission-free ETFs)
+    risk_free_rate: 0.0              # annualised risk-free rate for Sharpe (cash is outside the 9-ETF universe)
+    trading_days_per_year: 252
+  # Success criterion - agreed BEFORE seeing any backtest results. Do not change after running.
+  success:
+    sleeve_tolerance: 1.0e-6         # max deviation from non-negativity, unit sum, and target sleeve shares
+    conservative_below_aggressive_vol: true      # A1 (30% stock) annualised vol < A4 (65% stock) annualised vol
+    min_archetypes_lower_vol_vs_equal_weight: 4  # out of 5 archetypes on the validation window (2022-2023)
+
+

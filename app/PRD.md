@@ -13,7 +13,7 @@
 2. They see a sample ETF mix for that group and why it fits.
 3. They compare their group with the others.
 
-**Solution.** The user enters age, income, assets, debt and risk comfort. The app uses our trained model (built from the Survey of Consumer Finances) to assign one of five archetypes. It then shows a sample ETF portfolio for that archetype, with a plain-language explanation.
+**Solution.** The user enters age, income, savings, net worth and risk comfort. The app uses our trained model (built from the Survey of Consumer Finances) to assign one of five archetypes. It then shows a sample ETF portfolio for that archetype, with a plain-language explanation.
 
 **Tradeoffs.**
 - Simple form over precision: fewer questions, less accurate profile.

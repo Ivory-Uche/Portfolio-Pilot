@@ -1,0 +1,17 @@
+Archetype,Group,Method,Ann. return,Ann. volatility,Sharpe (rf=0.0%),Max drawdown,Ann. turnover,$100 end value
+A0,Young and Stretched,HRP within sleeves,-2.38%,10.81%,-0.22,-20.03%,5.47%,$95.32
+A0,Young and Stretched,Equal weight within sleeves,-3.65%,11.49%,-0.32,-22.15%,5.91%,$92.87
+A0,Young and Stretched,Inverse volatility within sleeves,-2.58%,11.12%,-0.23,-20.70%,5.83%,$94.94
+A1,Cautious Near-Retirees,HRP within sleeves,-3.03%,8.84%,-0.34,-17.85%,5.16%,$94.08
+A1,Cautious Near-Retirees,Equal weight within sleeves,-5.08%,10.14%,-0.50,-21.55%,5.97%,$90.15
+A1,Cautious Near-Retirees,Inverse volatility within sleeves,-3.60%,9.32%,-0.39,-19.19%,5.68%,$92.96
+A2,Established Retirees,HRP within sleeves,-2.70%,9.72%,-0.28,-18.85%,5.41%,$94.70
+A2,Established Retirees,Equal weight within sleeves,-4.37%,10.67%,-0.41,-21.77%,6.03%,$91.51
+A2,Established Retirees,Inverse volatility within sleeves,-3.09%,10.11%,-0.31,-19.85%,5.87%,$93.95
+A3,Growing While Paying Debt,HRP within sleeves,-2.23%,11.42%,-0.20,-20.70%,5.43%,$95.62
+A3,Growing While Paying Debt,Equal weight within sleeves,-3.30%,11.99%,-0.28,-22.41%,5.82%,$93.55
+A3,Growing While Paying Debt,Inverse volatility within sleeves,-2.33%,11.69%,-0.20,-21.16%,5.75%,$95.43
+A4,Ready but Uninvested,HRP within sleeves,-1.92%,12.72%,-0.15,-22.02%,5.28%,$96.21
+A4,Ready but Uninvested,Equal weight within sleeves,-2.59%,13.13%,-0.20,-23.14%,5.53%,$94.91
+A4,Ready but Uninvested,Inverse volatility within sleeves,-1.83%,12.95%,-0.14,-22.25%,5.53%,$96.40
+ref,Reference: 60/40 (SPY/AGG),Reference: 60/40 (SPY/AGG),-0.54%,12.88%,-0.04,-20.57%,4.03%,$98.93

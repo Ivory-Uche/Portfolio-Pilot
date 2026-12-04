@@ -11,30 +11,45 @@ npm run build    # type-check and production build
 ```
 
 ## Update the chart from the repository
+The Stage 2 portfolio results (the HRP backtest) are produced outside this repository for now: the Python code that makes them is not committed yet. This repository holds only the small files the app reads:
+
+- `data/group_history.json`: the growth-of-$100 history for each group, up to `val_end` (the 2024–2025 test period is never used).
+- `results/portfolio_weights_train.csv`, `results/portfolio_val_metrics.csv`, `results/portfolio_run_info.json`: the HRP fund weights and the 2022–2023 validation results, copied as they were produced.
+
+To copy the results into the app (from `app/`):
 ```
-npm run update-data                         # uses the course repo root (the parent of this folder)
-npm run update-data -- <path to repo>       # or point at another clone
+npm run update-results
 ```
-This reads the repo's `config.yaml` (ETF file and `val_end`) and the ETF prices, then rewrites
-`data/group_history.json`. Re-run it whenever the prices, the group mixes in `data/groups.json`, or
-`val_end` change, then rebuild the app. Only data up to `val_end` is used (never the test period).
+This writes `data/hrp_results.json`, which the funds card (HRP weights) and the history card (2022–2023 table) read. The app only shows what is in that file, so Vercel needs no Python.
 
 To check the data is still in sync (mixes add to 100, funds exist in the prices file, history starts and ends
 on the right dates and stops at `val_end`):
 ```
 npm run check-data
 ```
-It fails if the history is stale. The prices file is gitignored, so without it only the checks between
-`groups.json` and `group_history.json` run.
+It fails if `hrp_results.json` no longer matches the files in `results/`. The prices file is gitignored, so without it only the checks between `groups.json` and `group_history.json` run.
 
 ## Where things live
-- `data/groups.json`: the five groups and their mixes (single source of truth for the app and the chart script).
-- `components/history-chart.tsx`: the history chart on the result screen.
+- `data/groups.json`: the five groups and their mixes (kept in sync with `config.yaml`).
+- `data/hrp_results.json`: HRP fund weights and 2022–2023 validation results (copied from `results/` by `npm run update-results`).
+- `lib/hrp.ts`: reads `hrp_results.json` for the components.
+- `components/history-chart.tsx`: the history chart and the 2022–2023 table on the result screen.
 - `lib/groups.ts`: the five groups, their mixes and the example households (from `PRD.md` / `DESIGN.md`).
-- `lib/match.ts`: the matcher. Today it picks the nearest example household (a stand-in).
-  Replace `matchHousehold` with a call to the trained model from `portfolio_pilot` when it is ready.
+- `data/model_m5.json`: the trained M5 random forest (200 trees) with its decision threshold, written by `python -m portfolio_pilot.export_model` from the repo root.
+- `lib/forest.ts`: runs the forest in the browser (no Python needed): the model inputs, the trees and the decision rule.
+- `lib/model.ts`: turns the quiz answers into a group with `predictGroup`.
 - `app/profile-flow.tsx`: the form, result and compare screens.
 
+## The trained model
+The group comes from the M5 random forest. The quiz answers become the model's seven inputs (age, risk comfort, income, net worth, savings, savings relative to income, and a flag for zero income), the 200 trees vote, and the decision rule steps down to the safer neighbouring group when the vote is close. The quiz has no debt question: net worth already has debt subtracted.
+
+After re-exporting the model, check the app still gives the same answers as Python:
+```
+npm run check-model
+```
+This confirms the quiz answers become the same inputs as the Python function, and that every validation household gets the saved M5 prediction (`results/m5_val_predictions.csv`). It needs Node 22.6 or newer. Without the repo's `data/processed/` and `results/` folders only the input check runs. `scripts/model-cases.json` holds the input cases made with the Python function `featurize_intake`.
+
 ## Known limits
-- The group comes from the stand-in matcher, not the trained model.
-- Answers far from every example show a "rough guess" warning.
+- Results are shown as a "rough guess" when the model gives its chosen group less than a 50% chance.
+- The example households on the first question do not always land in their own group. The decision rule moves example E from group 4 to group 3.
+- Education only, not advice.

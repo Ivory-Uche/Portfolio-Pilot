@@ -1,0 +1,147 @@
+{
+ "source": "results/portfolio_weights_train.csv, results/portfolio_val_metrics.csv",
+ "train_range": [
+  "2016-01-05",
+  "2021-12-31"
+ ],
+ "val_range": [
+  "2022-01-03",
+  "2023-12-29"
+ ],
+ "weights": {
+  "0": {
+   "SPY": 0.1437,
+   "VEA": 0.149,
+   "VWO": 0.2073,
+   "AGG": 0.184,
+   "TLT": 0.0188,
+   "TIP": 0.1972,
+   "VNQ": 0.0175,
+   "GLD": 0.0544,
+   "DBC": 0.0281
+  },
+  "1": {
+   "SPY": 0.0862,
+   "VEA": 0.0894,
+   "VWO": 0.1244,
+   "AGG": 0.2759,
+   "TLT": 0.0282,
+   "TIP": 0.2958,
+   "VNQ": 0.0175,
+   "GLD": 0.0544,
+   "DBC": 0.0281
+  },
+  "2": {
+   "SPY": 0.1149,
+   "VEA": 0.1192,
+   "VWO": 0.1658,
+   "AGG": 0.2299,
+   "TLT": 0.0235,
+   "TIP": 0.2465,
+   "VNQ": 0.0175,
+   "GLD": 0.0544,
+   "DBC": 0.0281
+  },
+  "3": {
+   "SPY": 0.158,
+   "VEA": 0.1639,
+   "VWO": 0.228,
+   "AGG": 0.161,
+   "TLT": 0.0165,
+   "TIP": 0.1726,
+   "VNQ": 0.0175,
+   "GLD": 0.0544,
+   "DBC": 0.0281
+  },
+  "4": {
+   "SPY": 0.1868,
+   "VEA": 0.1937,
+   "VWO": 0.2695,
+   "AGG": 0.115,
+   "TLT": 0.0118,
+   "TIP": 0.1233,
+   "VNQ": 0.0175,
+   "GLD": 0.0544,
+   "DBC": 0.0281
+  }
+ },
+ "validation": {
+  "0": {
+   "hrp": {
+    "ann_return": -0.0238,
+    "ann_vol": 0.1081,
+    "max_drawdown": -0.2003,
+    "end_value_100": 95.32
+   },
+   "equal_weight": {
+    "ann_return": -0.0365,
+    "ann_vol": 0.1149,
+    "max_drawdown": -0.2215,
+    "end_value_100": 92.87
+   }
+  },
+  "1": {
+   "hrp": {
+    "ann_return": -0.0303,
+    "ann_vol": 0.0884,
+    "max_drawdown": -0.1785,
+    "end_value_100": 94.08
+   },
+   "equal_weight": {
+    "ann_return": -0.0508,
+    "ann_vol": 0.1014,
+    "max_drawdown": -0.2155,
+    "end_value_100": 90.15
+   }
+  },
+  "2": {
+   "hrp": {
+    "ann_return": -0.027,
+    "ann_vol": 0.0972,
+    "max_drawdown": -0.1885,
+    "end_value_100": 94.7
+   },
+   "equal_weight": {
+    "ann_return": -0.0437,
+    "ann_vol": 0.1067,
+    "max_drawdown": -0.2177,
+    "end_value_100": 91.51
+   }
+  },
+  "3": {
+   "hrp": {
+    "ann_return": -0.0223,
+    "ann_vol": 0.1142,
+    "max_drawdown": -0.207,
+    "end_value_100": 95.62
+   },
+   "equal_weight": {
+    "ann_return": -0.033,
+    "ann_vol": 0.1199,
+    "max_drawdown": -0.2241,
+    "end_value_100": 93.55
+   }
+  },
+  "4": {
+   "hrp": {
+    "ann_return": -0.0192,
+    "ann_vol": 0.1272,
+    "max_drawdown": -0.2202,
+    "end_value_100": 96.21
+   },
+   "equal_weight": {
+    "ann_return": -0.0259,
+    "ann_vol": 0.1313,
+    "max_drawdown": -0.2314,
+    "end_value_100": 94.91
+   }
+  }
+ },
+ "reference": {
+  "label": "Reference: 60/40 (SPY/AGG)",
+  "ann_return": -0.0054,
+  "ann_vol": 0.1288,
+  "max_drawdown": -0.2057,
+  "end_value_100": 98.93
+ }
+}

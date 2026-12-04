@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "update-data": "node scripts/build-history.mjs",
+    "update-results": "node scripts/build-results.mjs",
+    "check-model": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-model.mjs",
     "check-data": "node scripts/check-data.mjs"
   },
   "dependencies": {
