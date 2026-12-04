@@ -97,7 +97,7 @@ for (const note of notes) console.log(`note: ${note}`);
 if (problems.length) {
   console.error(`Data is out of sync (${problems.length}):`);
   for (const p of problems) console.error(` - ${p}`);
-  console.error("Fix groups.json, or refresh the history and the results files (they come from the Stage 2 backtest, which is run outside this repository for now).");
+  console.error("Fix groups.json, or rerun `python -m portfolio_pilot.run_portfolio` from the repo root, then `npm run update-results`.");
   process.exit(1);
 }
 console.log(`OK: ${groups.length} groups, history ${history.start} to ${history.end}.`);
