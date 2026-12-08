@@ -51,3 +51,10 @@ def test_portfolio_config_matches_app_groups_json():
             assert np.isclose(mix[sleeve] * 100.0, g[sleeve]), (
                 f"Archetype {aid} {sleeve} mismatch: config.yaml has {mix[sleeve]}, groups.json has {g[sleeve]}"
             )
+
+def test_stock_share_rises_with_archetype():
+    """A0 is the most conservative archetype and A4 the most growth-oriented, so the stock share
+    must rise with the archetype number; the decision rule's 'safer neighbour' depends on it."""
+    archetypes = load_config()["portfolio"]["archetypes"]
+    stock = [archetypes[a]["stock"] for a in sorted(archetypes)]
+    assert all(lo < hi for lo, hi in zip(stock, stock[1:])), f"Stock shares not increasing: {stock}"

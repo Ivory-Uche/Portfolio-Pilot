@@ -26,7 +26,7 @@
       "bond": 65,
       "real": 10,
       "etfs": ["SPY", "VEA", "VWO", "AGG", "TLT", "TIP", "VNQ", "GLD", "DBC"],
-      "why": "Long horizon, but debt and almost no savings limit how much risk they can carry."
+            "why": "Long horizon, but debt and almost no savings mean little capacity to absorb losses, so a safer mix fits until savings build up."
     },
     {
       "id": 1,
