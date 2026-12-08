@@ -139,8 +139,8 @@ portfolio:
   archetypes:
     0:
       name: "Young and Stretched"
-      stock: 0.50
-      bond: 0.40
+      stock: 0.25
+      bond: 0.65
       real: 0.10
     1:
       name: "Cautious Near-Retirees"
