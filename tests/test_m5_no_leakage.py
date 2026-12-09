@@ -108,11 +108,12 @@ def test_test_partition_is_not_built(setup):
 
 
 def test_no_code_reads_the_test_set():
-    """Only split.py may create the test partition, and only dataset.py may drop it."""
+    """Only split.py may create the test partition, only dataset.py may drop it, and only final_eval.py
+    (the single M6 test evaluation) may ask for it."""
     pattern = re.compile(r"""\[\s*["']test["']\s*\]|use_test\s*=\s*True""")
     offenders = []
     for path in (PROJECT_ROOT / "src").rglob("*.py"):
-        if path.name in ("split.py",):
+        if path.name in ("split.py", "final_eval.py"):
             continue
         for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if pattern.search(line):
