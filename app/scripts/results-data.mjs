@@ -1,6 +1,6 @@
 // Reads the HRP portfolio results from the repo's results/ folder and returns the small summary the app shows.
 // Used by build-results.mjs (writes app/data/hrp_results.json) and by check-data.mjs (checks it is up to date).
-// This only converts files: the numbers come from the Stage 2 backtest, run outside this repository for now.
+// This only converts files: the numbers come from the Stage 2 backtest, run with `python -m portfolio_pilot.run_portfolio`.
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 

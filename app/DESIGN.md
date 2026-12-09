@@ -27,11 +27,11 @@ Inside each 3-ETF sleeve, HRP clusters on correlation distance $d = \sqrt{0.5(1 
 Cash is not one of the nine ETFs and has no price history, so it is not in the backtested mix. The app only tells the user to keep a cash buffer separate from the invested money.
 
 ## The five groups
-Mixes are shares of the invested money, in percent. Stock share rises in the order 1, 2, 0, 3, 4.
+Mixes are shares of the invested money, in percent. Stock share rises with the group number: 0, 1, 2, 3, 4 (25, 30, 40, 55, 65%).
 
 | # | Group name | Description | Stocks / Bonds / Real assets % | Why it fits |
 |---|---|---|---|---|
-| 0 | Young and Stretched | Around 39, with more debt than they have built up in assets. | 50 / 40 / 10 | Long horizon, but debt and almost no savings limit how much risk they can carry. |
+| 0 | Young and Stretched | Around 39, with more debt than they have built up in assets. | 25 / 65 / 10 | Long horizon, but debt and almost no savings mean little capacity to absorb losses, so a safer mix fits until savings build up. |
 | 1 | Cautious Near-Retirees | Around 60, modest income, very little cash, and no appetite for risk. | 30 / 60 / 10 | Protects what they have and guards against inflation. |
 | 2 | Established Retirees | Around 70, wealthy, lots of cash, and no debt. | 40 / 50 / 10 | Preserves wealth and takes income from bonds. |
 | 3 | Growing While Paying Debt | Around 50, high income, mostly stocks, and heavy debt. | 55 / 35 / 10 | Already growth-heavy, but heavy debt lowers how much risk they can carry. |
@@ -39,8 +39,8 @@ Mixes are shares of the invested money, in percent. Stock share rises in the ord
 
 ## How the mixes were chosen
 The mixes are normative target allocations chosen from each archetype's training-set financial profile (`reports/tables/archetype_profile_train.csv`), not the group's current holdings. Specifically, sleeve shares were set from four profile dimensions—median `age` (investment horizon), mean `risk_willingness` (stated comfort with financial risk), median debt-to-income (`dti`), and median liquid-assets-to-income (`liq_to_income`)—while inspecting current `equity_share` only to understand starting habits:
-- **Group 0 (50 / 40 / 10):** Youngest median age (39) gives a long horizon, but high debt-to-income (0.69, negative median net worth) and thin liquidity (0.02 of income) cap stock exposure at 50%.
-- **Group 1 (30 / 60 / 10):** Near retirement (median age 60) with zero risk willingness (0.00) and modest liquid cushions (0.04 of income), calling for the most defensive 30% stock / 60% bond split.
+- **Group 0 (25 / 65 / 10):** Youngest median age (39) gives a long horizon, but high debt-to-income (0.69, negative median net worth) and thin liquidity (0.02 of income) leave little capacity to absorb losses, so stock exposure is held at 25%. This is the safest mix, which also makes the decision rule's step down to group 0 a step to a safer mix.
+- **Group 1 (30 / 60 / 10):** Near retirement (median age 60) with zero risk willingness (0.00) and modest liquid cushions (0.04 of income), calling for a defensive 30% stock / 60% bond split.
 - **Group 2 (40 / 50 / 10):** Oldest group (median age 70), debt-free (`dti` 0.00) with substantial liquid reserves (1.41× income), suited to wealth preservation and bond income (40% stocks / 50% bonds).
 - **Group 3 (55 / 35 / 10):** Working-age (median age 50) with high risk comfort (0.93) and a 74% current stock share, moderated to 55% stocks because heavy debt (`dti` 1.17) limits safe portfolio volatility.
 - **Group 4 (65 / 25 / 10):** Working-age (median age 45) with the highest risk willingness (1.06) and moderate debt (`dti` 0.41), supporting the highest stock allocation (65%).

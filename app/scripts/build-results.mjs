@@ -1,6 +1,6 @@
 // Copies the HRP weights and the 2022-2023 validation results from results/ into app/data/hrp_results.json.
 // Usage: npm run update-results [-- <path to Portfolio-Pilot repo>]
-// The files in results/ come from the Stage 2 backtest, which is run outside this repository for now.
+// The files in results/ come from the Stage 2 backtest, which is run with `python -m portfolio_pilot.run_portfolio`.
 import { writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
