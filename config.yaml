@@ -11,6 +11,7 @@ paths:
   tables_dir: reports/tables
   numbers_file: reports/numbers.json
   results_dir: results            # M4 result files (small CSVs, committed)
+  artifacts_dir: artifacts         # the saved final pipeline (not committed; rebuilt by final_eval)
 
 scf:
   # Where data_access.ensure_scf downloads the summary extract (CSV inside a zip) if data/raw/SCFP2025.csv is missing
