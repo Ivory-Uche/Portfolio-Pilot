@@ -11,6 +11,7 @@ paths:
   tables_dir: reports/tables
   numbers_file: reports/numbers.json
   results_dir: results            # M4 result files (small CSVs, committed)
+  artifacts_dir: artifacts         # the saved final pipeline (not committed; rebuilt by final_eval)
 
 scf:
   # Where data_access.ensure_scf downloads the summary extract (CSV inside a zip) if data/raw/SCFP2025.csv is missing
@@ -183,4 +184,19 @@ portfolio:
     conservative_below_aggressive_vol: true      # A1 (30% stock) annualised vol < A4 (65% stock) annualised vol
     min_archetypes_lower_vol_vs_equal_weight: 4  # out of 5 archetypes on the validation window (2022-2023)
 
-
+# ---------------------------------------------------------------- M6: final model and single test evaluation
+# FROZEN with the m6-freeze tag BEFORE the test set is opened. Nothing here changes after the test run.
+final:
+  model: random_forest            # the M5 carried-forward model
+  params: {n_estimators: 200, max_depth: 6, min_samples_leaf: 1, max_features: null}   # chosen by 5-fold CV at M5
+  tau: 0.25                       # decision rule chosen on validation at M5
+  refit_on: train_val             # refit on training + validation households; caps and archetype labels stay as fixed at M3
+  comparisons:                    # fixed before the test run
+    reference: majority_class
+    alternative: logistic_regression   # strongest alternative at M5 (validation macro F1 0.849); M4 settings in models.logreg
+  bootstrap:
+    n_resamples: 1000
+    ci: 0.95
+  portfolio_test:                 # Stage 2 on the locked 2024-2025 returns, same settings and success criterion as validation
+    methods: [hrp, equal_weight, inverse_vol]   # plus the 60/40 reference in portfolio.baselines
+  rough_below: 0.5                # the app shows a "rough guess" when the chosen archetype's probability is below this
