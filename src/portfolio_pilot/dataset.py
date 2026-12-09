@@ -16,7 +16,9 @@ EXTRA = ["household_id", "weight", "age_band"]   # carried along; age_band is us
 
 # clustering-only variables, kept so M5 can refit the archetype labels inside each fold (never model inputs)
 LABEL_ONLY = [c for c in CLUSTER_FEATURES if c not in CLASSIFIER_FEATURES]
-KEEP = EXTRA + CLASSIFIER_FEATURES + LABEL_ONLY + ["archetype"]
+# raw intake answers (dollars), kept so M6 can evaluate the served pipeline from the same inputs a user gives
+RAW_INTAKE = ["income", "networth", "liq"]
+KEEP = EXTRA + CLASSIFIER_FEATURES + LABEL_ONLY + RAW_INTAKE + ["archetype"]
 
 def build(cfg, results=None, use_test=None):
     results = Results() if results is None else results
@@ -61,3 +63,4 @@ def validation_implicate(built, implicate):
     d = build_features(d, built["caps"])
     d = archetypes.assign_archetypes({"v": d}, built["model"], built["scaler"], built["order"], CLUSTER_FEATURES)["v"]
     return d[KEEP].reset_index(drop=True)
+
