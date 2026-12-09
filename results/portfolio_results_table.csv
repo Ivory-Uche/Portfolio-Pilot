@@ -1,7 +1,7 @@
 Archetype,Group,Method,Ann. return,Ann. volatility,Sharpe (rf=0.0%),Max drawdown,Ann. turnover,$100 end value
-A0,Young and Stretched,HRP within sleeves,-2.38%,10.81%,-0.22,-20.03%,5.47%,$95.32
-A0,Young and Stretched,Equal weight within sleeves,-3.65%,11.49%,-0.32,-22.15%,5.91%,$92.87
-A0,Young and Stretched,Inverse volatility within sleeves,-2.58%,11.12%,-0.23,-20.70%,5.83%,$94.94
+A0,Young and Stretched,HRP within sleeves,-3.19%,8.50%,-0.38,-17.43%,4.98%,$93.76
+A0,Young and Stretched,Equal weight within sleeves,-5.44%,10.00%,-0.54,-21.50%,5.88%,$89.48
+A0,Young and Stretched,Inverse volatility within sleeves,-3.87%,9.04%,-0.43,-18.89%,5.50%,$92.46
 A1,Cautious Near-Retirees,HRP within sleeves,-3.03%,8.84%,-0.34,-17.85%,5.16%,$94.08
 A1,Cautious Near-Retirees,Equal weight within sleeves,-5.08%,10.14%,-0.50,-21.55%,5.97%,$90.15
 A1,Cautious Near-Retirees,Inverse volatility within sleeves,-3.60%,9.32%,-0.39,-19.19%,5.68%,$92.96
