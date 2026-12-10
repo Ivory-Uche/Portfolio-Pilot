@@ -1,0 +1,73 @@
+{
+  "git": {
+    "commit": "67eb398f1f723fa90674f67a1a152f0629daab48",
+    "tags_at_commit": [
+      "m6-freeze"
+    ],
+    "tracked_files_unchanged": true
+  },
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.4.4",
+  "pandas": "3.0.1",
+  "scikit-learn": "1.9.1",
+  "final": {
+    "model": "random_forest",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 6,
+      "min_samples_leaf": 1,
+      "max_features": null
+    },
+    "tau": 0.25,
+    "refit_on": "train_val",
+    "comparisons": {
+      "reference": "majority_class",
+      "alternative": "logistic_regression"
+    },
+    "bootstrap": {
+      "n_resamples": 1000,
+      "ci": 0.95
+    },
+    "portfolio_test": {
+      "methods": [
+        "hrp",
+        "equal_weight",
+        "inverse_vol"
+      ]
+    },
+    "rough_below": 0.5
+  },
+  "archetypes_k": 5,
+  "caps": {
+    "dti": 7.32,
+    "liq_to_income": 4.42
+  },
+  "n_train_val": 3706,
+  "n_test": 654,
+  "success_criterion": {
+    "min_macro_f1": 0.7,
+    "max_severe_over_risk": 0.05
+  },
+  "final_minus_alternative_macro_f1_ci": [
+    -0.06926464713777193,
+    -0.006126768765670541
+  ],
+  "portfolio_test_range": [
+    "2024-01-02",
+    "2025-12-31"
+  ],
+  "portfolio_test_success": {
+    "constraints_compliant": true,
+    "a1_vol_below_a4_vol": true,
+    "a1_ann_vol": 0.063327,
+    "a4_ann_vol": 0.101756,
+    "archetypes_lower_vol_vs_equal_weight": 5,
+    "required_archetypes_lower_vol": 4,
+    "meets_success_criterion": true
+  },
+  "pipeline_file": "artifacts/final_pipeline.joblib",
+  "pipeline_sha256": "6cce824cbdd1f769ffa049d04f257cbde43b11978cb53475e23abf6fc02653d7",
+  "app_model_sha256": "acadd7bc2f667339fb9ec457792114e5e68180a183caaa83e42ee699dc8d4174",
+  "runtime_minutes": 0.3
+}

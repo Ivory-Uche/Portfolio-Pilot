@@ -1,9 +1,10 @@
-import bundle from "@/data/model_m5.json";
+import bundle from "@/data/model_final.json";
 import { decide, featurize, forestProbabilities, type Forest } from "@/lib/forest";
 import type { GroupId, Risk } from "@/lib/groups";
 
-// The trained model that picks the household group: the M5 random forest with the conservative decision rule.
-// Exported by `python -m portfolio_pilot.export_model` into data/model_m5.json.
+// The trained model that picks the household group: the final random forest with the conservative decision rule,
+// the same fitted forest as the evaluated pipeline (artifacts/final_pipeline.joblib), exported into
+// data/model_final.json by `python -m portfolio_pilot.final_eval`.
 const forest = bundle as unknown as Forest;
 
 export type ProfileInput = {
