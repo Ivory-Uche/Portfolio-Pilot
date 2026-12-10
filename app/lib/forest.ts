@@ -1,4 +1,5 @@
-// Runs the exported M5 random forest (data/model_m5.json) in plain TypeScript. No imports on purpose:
+// M6 ...
+// Runs the exported final random forest (data/model_final.json) in plain TypeScript. No imports on purpose:
 // scripts/check-model.mjs loads this file directly to compare it with the saved Python predictions.
 export type Tree = {
   feature: number[];
