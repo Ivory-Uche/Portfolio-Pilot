@@ -34,9 +34,9 @@ Its time-based split is fixed in `config.yaml` (`etf.train_end`, `etf.val_end`):
 |---|---|---|
 | Training | 2016–2021 | Estimate covariances for HRP |
 | Validation | 2022–2023 | Compare HRP with an equal-weight portfolio |
-| Test | 2024–2025 | Locked; used once, for the final M6 evaluation |
+| Test | 2024–2025 | Locked until M6; used once, in the final M6 evaluation (tag `m6-freeze`) |
 
-The split is chronological, so the future never informs the past, and the 2024–2025 test period has not been used at any milestone.
+The split is chronological, so the future never informs the past. The 2024–2025 test period was not used at any milestone before M6.
 
 
 ## How PortfolioPilot fits together: two stages, two datasets
@@ -49,7 +49,7 @@ PortfolioPilot answers two questions in turn, and each one uses a different data
 | **Input** | A user's five intake answers (age, risk willingness, income, net worth, liquid assets) | The user's predicted archetype and its growth/defensive split |
 | **Method** | A learned classifier that predicts one of five investor archetypes (A0 most conservative to A4 most growth-oriented) | Hierarchical Risk Parity (HRP; López de Prado, 2016, *The Journal of Portfolio Management, 42*(4), 59–69), a portfolio-construction rule that turns ETF returns into weights |
 | **How it is evaluated** | Survey-weighted macro F1 and severe over-risk rate, by cross-validation and on the validation households | A backtest: return, volatility and maximum drawdown over a later period |
-| **Code** | `dataset.py`, `features.py`, `models/`, `evaluate.py`, `run_baselines.py`, `tune.py` | `download_etf.py`, the ETF functions in `clean.py`, `split.split_returns_by_time` |
+| **Code** | `dataset.py`, `features.py`, `models/`, `evaluate.py`, `run_baselines.py`, `tune.py` | `download_etf.py`, the ETF functions in `clean.py`, `split.split_returns_by_time`, `sleeves.py`, `hrp.py`, `backtest.py`, `run_portfolio.py` |
 
 
 ## Setup
@@ -78,6 +78,7 @@ The second install makes `src/portfolio_pilot/` importable from the notebooks, t
 | `04_pca.ipynb` | PCA on the SCF clustering variables and on the ETF returns | `reports/` |
 | `05_baselines.ipynb` | Runs the M4 baselines (`run_baselines`) and displays the results table and figures | `results/` |
 | `06_error_analysis.ipynb` | M5 error analysis of the carried-forward model; reads `results/m5_val_predictions.csv` and retrains nothing | `results/figures/` |
+| `07_portfolio_hrp.ipynb` | Stage 2: builds the HRP portfolios within sleeves on the training returns and compares them with the baselines on the validation window (2022–2023) | none (the committed Stage 2 results come from `run_portfolio`) |
 
 
 M4 results can also be rebuilt without the notebook, with one command from the project root:
@@ -120,7 +121,23 @@ Every count quoted in the report is saved to `reports/numbers.json`. The figures
 Settings (paths, random seed, split sizes, clustering options, ETF dates) are in `config.yaml`.
 The k-selection in notebook 03 takes a few minutes; set `clustering.n_bootstrap` to 3 for a quick test.
 
-Run all the tests with `pytest`. The M5 leakage tests are in `tests/test_m5_no_leakage.py`; `tests/test_m4_no_leakage.py` holds the M4 checks.
+### Stage 2: ETF portfolios (HRP)
+
+The Stage 2 validation results (2022–2023) are rebuilt with one command from the project root. It needs `data/raw/PortfolioPilot_ETF_Prices.csv` (see `python -m portfolio_pilot.download_etf` above):
+
+    python -m portfolio_pilot.run_portfolio
+
+It estimates the Hierarchical Risk Parity weights inside three sleeves (stock: SPY, VEA, VWO; bond: AGG, TLT, TIP; real: VNQ, GLD, DBC), scaled to each archetype's target sleeve shares in `config.yaml` (`portfolio.archetypes`). It backtests them with a quarterly rebalance on an expanding window, and compares them with equal weight within sleeves, inverse volatility within sleeves, and a 60/40 SPY/AGG reference. The 2024–2025 returns are dropped on load (`portfolio.use_test: false`). It writes `results/portfolio_*.csv`, `results/portfolio_run_info.json` and `results/figures/portfolio_fig*.png`, and regenerates `app/data/group_history.json`.
+
+### M6: the final evaluation and the app model
+
+`python -m portfolio_pilot.final_eval` is the single evaluation on the locked test set. It was run **once**, on the commit tagged `m6-freeze`, with the settings frozen in `config.yaml` (`final:`); its results are committed in `results/m6_*` (`m6_final_eval_info.json` records the commit, tag and library versions). It is the only code that reads the test set, and it refuses to run a second time without `--force`. **Do not re-run it** to reproduce the results; read the committed files instead. Running it also writes the fitted pipeline to `artifacts/final_pipeline.joblib` (not committed) and the model the web app runs to `app/data/model_final.json`. The 6 app tests in `tests/test_app.py` that need that pipeline are skipped when the file is missing.
+
+`python -m portfolio_pilot.export_model` exports the earlier M5 random forest (fit on training data only) for the app.
+
+### Tests
+
+Run all the tests with `pytest`. The M5 leakage tests are in `tests/test_m5_no_leakage.py`; `tests/test_m4_no_leakage.py` holds the M4 checks; `tests/test_app.py` checks the served pipeline and the app's inputs.
 
 
 ## License
@@ -151,9 +168,17 @@ src/portfolio_pilot/
     checks.py      M5 ablation and label-refit checks
     config.py      reads config.yaml and records the numbers quoted in the report
     download_etf.py  downloads the ETF prices
+    sleeves.py     the stock/bond/real sleeves and the archetype target shares
+    hrp.py         Hierarchical Risk Parity weights
+    backtest.py    quarterly-rebalance backtest and risk metrics
+    portfolio_plots.py  Stage 2 figures
+    run_portfolio.py  one command that writes every Stage 2 result to results/
+    export_model.py  exports the M5 random forest for the app
+    final_eval.py  the single M6 test evaluation (the only code that reads the test set)
+    serving.py, predict.py  the served pipeline (raw answers to archetype) and its input checks
 notebooks/         numbered notebooks
 reports/figures/   the figures used in the report
 app/               the PortfolioPilot web app (Next.js, see app/README.md)
-results/           M4 and M5 result tables and figures (small files, committed)
-tests/             tests for our own functions, and the M4 and M5 leakage tests
+results/           M4, M5, Stage 2 and M6 result tables and figures (small files, committed)
+tests/             tests for our own functions, the M4 and M5 leakage tests, and the app tests
 ```
