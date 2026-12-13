@@ -10,6 +10,26 @@ with Hierarchical Risk Parity.
 **Intended user.** Self-directed retail investors who want an educational view of their risk profile.
 The project gives no personalised financial or tax advice and places no trades.
 
+## Try the app
+
+PortfolioPilot is a web app: answer five questions (age, comfort with financial risk, income, net worth and
+savings) and see which of five household groups you most resemble, how sure the model is, and a sample ETF mix
+with its 2016–2023 history. It is an educational tool, not financial advice.
+
+![PortfolioPilot result screen](docs/screenshot_result.jpg)
+
+To run it on your computer (Node.js 18.18 or newer):
+
+```bash
+cd app
+npm install
+npm run dev          # then open http://localhost:3000
+```
+
+The app runs the final model in the browser, so it needs no Python. Its model file, `app/data/model_final.json`, is
+the fitted forest of the evaluated pipeline, exported by the final evaluation; `npm run check-model` and
+`tests/test_app.py` confirm that the app returns exactly the same predictions as that pipeline.
+
 ## Data
 
 | Data | Source | Version / date | License | How to obtain |
@@ -195,3 +215,45 @@ Output in `results/`:
 | `m5_decision_rule.csv` | the conservative decision rule's thresholds and their error cost on validation |
 | `m5_ablation.csv`, `m5_label_refit_cv.csv` | the overfitting and leakage checks of `checks.py` |
 | `figures/m5_fig1_validation_curves.png`, `m5_fig2_confusion_matrix.png`, `m5_fig3_accuracy_by_group.png` | report figures |
+
+## Milestone 6: final model and microproduct
+
+**Final model.** The M5 random forest (200 trees, max_depth 6, min_samples_leaf 1, all features per split) with the
+conservative decision rule (tau = 0.25), refitted on the training and validation households. Every setting and every
+comparison is fixed in `config.yaml` (section `final`) and was tagged `m6-freeze` before the test set was opened.
+
+**The single test evaluation** (run once, after `m6-freeze`; it refuses to run again):
+
+```bash
+python -m portfolio_pilot.final_eval
+```
+
+It refits the frozen model and its comparisons (the majority-class reference and logistic regression, the strongest
+alternative at M5), evaluates them once on the 654 test households with the same `evaluate.py` as M4 and M5, adds
+bootstrap 95% confidence intervals, runs the frozen HRP backtest once on the 2024–2025 ETF returns, and writes:
+
+| File | Contents |
+|---|---|
+| `results/m6_test_results.csv` | the comparison table: M5 validation next to test, with confidence intervals |
+| `results/m6_test_predictions.csv` | every test household's predictions |
+| `results/m6_model_difference.csv` | final minus alternative macro F1, with its bootstrap interval |
+| `results/m6_portfolio_test_metrics.csv` | Stage 2 test metrics next to validation |
+| `results/m6_final_eval_info.json` | settings, the commit and tags it ran on, library versions, file checksums |
+| `results/figures/m6_fig1_test_confusion_matrices.png` | test confusion matrices |
+| `artifacts/final_pipeline.joblib` | the whole fitted pipeline, from raw answers to the final archetype (not committed) |
+| `app/data/model_final.json`, `app/scripts/final-cases.json` | the same fitted forest for the app, and fixed records to check it |
+
+**Obtain the saved pipeline.** Download `final_pipeline.joblib` from the
+[m6 release](https://github.com/Ivory-Uche/Portfolio-Pilot/releases) into `artifacts/`, or rebuild it with the command
+above (this needs the data in `data/raw/`). The web app does not need it.
+
+**Predict from the command line**, through the same module the tests check:
+
+```bash
+python -m portfolio_pilot.predict --age 45 --risk average --income 93000 --networth 184700 --liquid 10000
+```
+
+**Tests.** `pytest tests` runs every test, including `tests/test_app.py`: the saved pipeline loads, `predict.py`
+and the app's model return exactly the pipeline's predictions for fixed and random records, and invalid inputs
+(missing answers, text, impossible ages, negative savings, unknown risk levels) give a clear message. From `app/`,
+`npm run check-model` repeats the comparison with the browser code itself.
